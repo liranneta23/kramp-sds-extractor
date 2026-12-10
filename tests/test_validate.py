@@ -35,6 +35,16 @@ def test_multiline_and_pii_names_are_rejected():
     assert validate_trade_name("Test info@example.com", "Test info@example.com")
 
 
+def test_name_must_follow_a_trade_name_label():
+    section = "1.1 Productidentificatie\nHandelsnaam : Test Product\nSynoniemen : Other Name"
+    assert validate_trade_name("Test Product", section) == []
+    assert validate_trade_name("Other Name", section)
+
+
+def test_label_with_a_bullet_and_no_space_counts():
+    assert validate_trade_name("BIS KIT", "· 1.1 Productidentificatie\n· Handelsnaam:BIS KIT") == []
+
+
 # ---- revision date ----
 
 
@@ -57,6 +67,28 @@ def test_future_date_is_rejected():
 def test_date_older_than_five_years_is_rejected():
     assert validate_revision_date("01/01/2020", "herzien op: 01.01.2020", today=TODAY)
     assert validate_revision_date("01/01/2022", "herzien op: 01.01.2022", today=TODAY) == []
+
+
+def test_print_date_on_the_same_line_is_not_the_revision_date():
+    line = "Afdrukdatum: 08.07.2026 Versienummer 43 (vervangt versie 42) herzien op: 20.04.2026"
+    assert validate_revision_date("20/04/2026", line, today=TODAY) == []
+    assert validate_revision_date("08/07/2026", line, today=TODAY)
+
+
+def test_issue_date_and_previous_version_date_are_not_the_revision_date():
+    line = "Datum van uitgave: 22-11-2025 Datum herziening: 21-7-2026 Vervangt versie van: 7-12-2025"
+    assert validate_revision_date("21/07/2026", line, today=TODAY) == []
+    assert validate_revision_date("22/11/2025", line, today=TODAY)
+    assert validate_revision_date("07/12/2025", line, today=TODAY)
+
+
+def test_label_after_the_date_in_brackets_counts():
+    line = "21-7-2026 (Datum herziening) NL (Nederlands) 1/15"
+    assert validate_revision_date("21/07/2026", line, today=TODAY) == []
+
+
+def test_date_without_any_revision_label_is_rejected():
+    assert validate_revision_date("20/04/2026", "Datum: 20.04.2026", today=TODAY)
 
 
 def test_wrong_format_and_impossible_dates_are_rejected():
