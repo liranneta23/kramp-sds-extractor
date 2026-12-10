@@ -1,12 +1,16 @@
 """Command line entry point: python -m sds_extractor --input data/input --output output"""
 import argparse
 import logging
+import os
 import sys
 import uuid
 from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
+
+from sds_extractor import config
+from sds_extractor.pipeline import process_folder, write_results
 
 logger = logging.getLogger("sds_extractor")
 
@@ -31,16 +35,30 @@ def setup_logging(logs_dir: Path, run_id: str, verbose: bool) -> None:
     logger.setLevel(logging.DEBUG if verbose else logging.INFO)
 
 
+def log_model_settings() -> None:
+    logger.info(
+        "model=%s prompt=%s max_tokens=%s timeout=%ss attempts=%s (temperature and seed not set)",
+        config.LLM_MODEL, config.PROMPT_VERSION, config.LLM_MAX_TOKENS, config.LLM_TIMEOUT_SECONDS, config.LLM_ATTEMPTS,
+    )
+
+
 def main() -> int:
     load_dotenv()  # reads ANTHROPIC_API_KEY from .env
     arguments = parse_arguments()
     setup_logging(arguments.logs, uuid.uuid4().hex[:8], arguments.verbose)
+    log_model_settings()
 
+    if not os.environ.get("ANTHROPIC_API_KEY", "").strip():
+        logger.error("ANTHROPIC_API_KEY is not set. Copy .env.example to .env and add your key.")
+        return 1
     if not arguments.input.is_dir():
         logger.error("input folder not found: %s", arguments.input)
         return 1
-    pdf_count = sum(1 for p in arguments.input.iterdir() if p.is_file() and p.suffix.lower() == ".pdf")
-    logger.info("found %d PDF files in %s (extraction is added in the next steps)", pdf_count, arguments.input)
+
+    records = process_folder(arguments.input)
+    write_results(records, arguments.output)
+    flagged = sum(r.needs_review for r in records)
+    logger.info("summary: %d files, %d need review", len(records), flagged)
     return 0
 
 
