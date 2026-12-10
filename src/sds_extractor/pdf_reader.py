@@ -77,6 +77,8 @@ def remove_chars(page: pdfplumber.page.Page, hidden_chars: list[LTChar]):
     hidden_keys = {(round(c.x0, 2), round(page.height - c.y1, 2), c.get_text()) for c in hidden_chars}
 
     def keep(obj: dict) -> bool:
-        return obj["object_type"] != "char" or (round(obj["x0"], 2), round(obj["top"], 2), obj["text"]) not in hidden_keys
+        if obj["object_type"] != "char":
+            return True
+        return (round(obj["x0"], 2), round(obj["top"], 2), obj["text"]) not in hidden_keys
 
     return page.filter(keep)

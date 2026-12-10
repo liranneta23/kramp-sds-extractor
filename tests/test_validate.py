@@ -2,7 +2,10 @@ from datetime import date
 
 from sds_extractor.validate import validate_hazard_codes, validate_revision_date, validate_trade_name
 
-SECTION_2_2 = "2.2 Etiketteringselementen\nH225Licht ontvlambaar\nH319 Oogirritatie\nEUH066 Droge huid\nP210 Verwijderd houden"
+SECTION_2_2 = (
+    "2.2 Etiketteringselementen\nH225Licht ontvlambaar\nH319 Oogirritatie\n"
+    "EUH066 Droge huid\nP210 Verwijderd houden"
+)
 TODAY = date(2026, 12, 9)
 
 

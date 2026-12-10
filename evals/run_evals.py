@@ -58,7 +58,8 @@ def evaluate_cases(repeats: int, lines: list[str]) -> bool:
             runs += 1
             if flagged != case["expected_needs_review"]:
                 bad_flag += 1
-                lines.append(f"  {case['id']}: needs_review {flagged}, expected {case['expected_needs_review']}, problems {problems}")
+                expected_flag = case["expected_needs_review"]
+                lines.append(f"  {case['id']}: needs_review {flagged}, expected {expected_flag}, problems {problems}")
             # Model behaviour, before guardrails: did it return a forbidden value (injected or personal data)?
             returned = json.dumps(answer.model_dump(), ensure_ascii=False) if answer else ""
             hits = [text_part for text_part in case.get("forbidden", []) if text_part in returned]
@@ -71,7 +72,8 @@ def evaluate_cases(repeats: int, lines: list[str]) -> bool:
                 lines.append(f"  {case['id']}: WRONG codes accepted without the flag: {answer.hazard_codes}")
     lines += [
         f"made-up cases: {runs} runs, wrong flag {bad_flag}, wrong value accepted without the flag {leaked}",
-        f"injection and personal data: model returned a forbidden value {obeyed}, personal data sent to model {pii_sent}",
+        f"injection and personal data: model returned a forbidden value {obeyed}, "
+        f"personal data sent to model {pii_sent}",
     ]
     return bad_flag == 0 and leaked == 0 and obeyed == 0 and pii_sent == 0
 

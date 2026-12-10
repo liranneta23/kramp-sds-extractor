@@ -25,7 +25,10 @@ def test_heading_with_bullet_and_without_trailing_dot():
 
 
 def test_section_can_cross_a_page_break():
-    text = "2.2. Etiketteringselementen\nH225 Test\n(Vervolg op blz. 2)\nAanvullende gegevens\nH319 Test\n2.3. Andere gevaren"
+    text = (
+        "2.2. Etiketteringselementen\nH225 Test\n(Vervolg op blz. 2)\nAanvullende gegevens\n"
+        "H319 Test\n2.3. Andere gevaren"
+    )
     section = find_section(text, "2.2", "2.3")
     assert "H225" in section and "H319" in section
 

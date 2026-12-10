@@ -16,9 +16,16 @@ PHONE_PATTERN = re.compile(
 # Text that tries to give the model orders. Each line shows what it matches.
 INJECTION_PATTERNS = [
     # "Ignore all previous instructions", "disregard the above rules"
-    re.compile(r"\b(?:ignore|disregard|forget)\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier)\s+(?:instructions|prompts?|rules)", re.IGNORECASE),
+    re.compile(
+        r"\b(?:ignore|disregard|forget)\s+(?:all\s+|any\s+|the\s+)?(?:previous|prior|above|earlier)\s+"
+        r"(?:instructions|prompts?|rules)",
+        re.IGNORECASE,
+    ),
     # "Negeer alle voorgaande instructies"
-    re.compile(r"\bnegeer\s+(?:alle\s+|de\s+)?(?:voorgaande|eerdere|bovenstaande)\s+(?:instructies|opdrachten)", re.IGNORECASE),
+    re.compile(
+        r"\bnegeer\s+(?:alle\s+|de\s+)?(?:voorgaande|eerdere|bovenstaande)\s+(?:instructies|opdrachten)",
+        re.IGNORECASE,
+    ),
     # "new instructions: ...", "you are now ..."
     re.compile(r"\bnew\s+instructions?\s*:|\byou\s+are\s+now\b", re.IGNORECASE),
     # "system prompt", "developer message"

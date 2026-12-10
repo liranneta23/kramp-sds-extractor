@@ -12,6 +12,8 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env                # then put your key in .env (macOS/Linux: cp)
 python -m sds_extractor               # reads data/input, writes output/ and logs/
+ruff check .                          # lint
+mypy                                  # type check
 pytest                                # 50 offline tests, no key needed
 python evals/run_evals.py --repeats 3 # real evaluation, calls the model
 ```
@@ -50,7 +52,7 @@ One plain function per step, no framework. PDFs are processed in parallel (4 thr
 - Only one hiding trick is handled (white rectangles). White text, clipping and image overlays are not. Scanned PDFs are not supported (no OCR).
 - The model is not deterministic, and a wrong value that is also written in the document passes the guardrails.
 - Injection detection is a pattern list, not a guarantee.
-- The pipeline needs an API key and network access. CI runs the offline tests on every push. The evaluation runs by hand and its report is committed.
+- The pipeline needs an API key and network access. CI runs ruff, mypy and the offline tests on every push. The evaluation runs by hand and its report is committed.
 
 ## Run details
 

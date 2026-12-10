@@ -14,5 +14,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - run: ruff check .
+      - run: mypy
       # The tests replace the model with a fake, so no API key is needed here.
       - run: pytest

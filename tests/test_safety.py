@@ -25,5 +25,8 @@ def test_attempt_to_close_our_blocks_is_found():
 
 
 def test_normal_sds_text_has_no_injection():
-    text = "Handelsnaam : Test\nH225 Licht ontvlambaar\nVerwijderd houden van warmte. Instructies voor gebruik: zie etiket."
+    text = (
+        "Handelsnaam : Test\nH225 Licht ontvlambaar\n"
+        "Verwijderd houden van warmte. Instructies voor gebruik: zie etiket."
+    )
     assert find_injection(text) == []

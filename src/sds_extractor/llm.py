@@ -8,6 +8,7 @@ import os
 import time
 
 import anthropic
+from anthropic.types import ToolParam
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from sds_extractor import config
@@ -35,8 +36,14 @@ def extract_with_llm(header: str, section_1_1: str | None, section_2_2: str | No
         logger.warning("ANTHROPIC_API_KEY is not set; model call skipped")
         return None
 
-    client = anthropic.Anthropic(api_key=api_key, timeout=config.LLM_TIMEOUT_SECONDS, max_retries=config.LLM_MAX_RETRIES)
-    tool = {"name": TOOL_NAME, "description": "Record the extracted fields.", "input_schema": LlmFields.model_json_schema()}
+    client = anthropic.Anthropic(
+        api_key=api_key, timeout=config.LLM_TIMEOUT_SECONDS, max_retries=config.LLM_MAX_RETRIES
+    )
+    tool: ToolParam = {
+        "name": TOOL_NAME,
+        "description": "Record the extracted fields.",
+        "input_schema": LlmFields.model_json_schema(),
+    }
     user_message = build_user_message(header, section_1_1, section_2_2)
 
     for attempt in range(1, config.LLM_ATTEMPTS + 1):  # one extra attempt when the answer is invalid

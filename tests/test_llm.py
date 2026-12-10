@@ -8,7 +8,8 @@ def make_response(tool_input: dict) -> SimpleNamespace:
 
 
 def test_valid_tool_answer_is_parsed():
-    fields = parse_tool_answer(make_response({"trade_name": "A", "revision_date": "01/02/2026", "hazard_codes": ["H225"]}))
+    answer = {"trade_name": "A", "revision_date": "01/02/2026", "hazard_codes": ["H225"]}
+    fields = parse_tool_answer(make_response(answer))
     assert fields.trade_name == "A" and fields.hazard_codes == ["H225"]
 
 
