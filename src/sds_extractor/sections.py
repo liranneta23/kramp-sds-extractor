@@ -1,0 +1,20 @@
+"""Cut a section (for example 2.2) out of the document text."""
+import re
+
+# "2.2. Etiketteringselementen" or "<bullet> 2.2 Etiketteringselementen". Not a bare number like "63.0".
+HEADING_PATTERN = re.compile(r"^\W{0,3}[ \t]*(\d{1,2}\.\d{1,2})\.?[ \t]+\S", re.MULTILINE)
+
+
+def find_section(text: str, start_number: str, end_number: str) -> str | None:
+    """Text from the first heading `start_number` up to the heading `end_number`. None if no start heading."""
+    headings = list(HEADING_PATTERN.finditer(text))
+    starts = [i for i, heading in enumerate(headings) if heading.group(1) == start_number]
+    if not starts:
+        return None  # only the first occurrence counts: later pages can repeat a heading in a change log
+
+    later = headings[starts[0] + 1 :]
+    end_heading = next((heading for heading in later if heading.group(1) == end_number), None)
+    if end_heading is None and later:
+        end_heading = later[0]  # end heading missing: stop at the next heading of any number
+    end_position = end_heading.start() if end_heading else len(text)
+    return text[headings[starts[0]].start() : end_position].strip()
