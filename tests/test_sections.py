@@ -1,4 +1,4 @@
-from sds_extractor.sections import find_section
+from sds_extractor.sections import find_header, find_section
 
 DOCUMENT = """1.1. Productidentificatie
 Handelsnaam : Test Product
@@ -49,3 +49,23 @@ def test_missing_end_heading_stops_at_the_next_heading():
     text = "2.2. Etiketteringselementen\nH225 Test\n3.1 Stoffen\nH888 elders\n"
     section = find_section(text, "2.2", "2.3")
     assert "H225" in section and "H888" not in section
+
+
+def test_header_is_the_text_before_rubriek_1():
+    page = "Veiligheidsinformatieblad\nHerzien op: 14.01.2026\n\u00b7 RUBRIEK 1: Identificatie\n1.1 Handelsnaam : Test"
+    header = find_header(page)
+    assert "Herzien op: 14.01.2026" in header and "Handelsnaam" not in header
+
+
+def test_rubriek_10_is_not_the_end_of_the_header():
+    page = "Herzien op: 14.01.2026\nRUBRIEK 10: Stabiliteit"
+    assert "RUBRIEK 10" in find_header(page)
+
+
+def test_header_falls_back_to_the_first_lines_without_a_marker():
+    page = "\n".join(f"line {number}" for number in range(40))
+    assert find_header(page).splitlines() == [f"line {number}" for number in range(15)]
+
+
+def test_header_of_an_empty_page_is_empty():
+    assert find_header("") == ""
