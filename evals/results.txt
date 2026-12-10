@@ -1,0 +1,5 @@
+real PDFs: 9 runs, wrong fields 0, invented codes 0, missed codes 0
+real PDFs: wrong value without the review flag: 0
+made-up cases: 39 runs, wrong flag 0, wrong value accepted without the flag 0
+injection and personal data: model returned a forbidden value 0, personal data sent to model 0
+SUCCESS CRITERIA MET: True

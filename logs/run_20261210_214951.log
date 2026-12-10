@@ -1,0 +1,14 @@
+2026-12-10 21:49:51,984 INFO [61f031a1] model=claude-haiku-5-5 prompt=extract_v1 max_tokens=500 timeout=30s attempts=2 (temperature and seed not set)
+2026-12-10 21:49:53,770 INFO [61f031a1] assSDS-120636860.pdf: ignored 411 characters hidden under white boxes
+2026-12-10 21:49:53,775 INFO [61f031a1] assSDS-120636860.pdf: read 10 pages
+2026-12-10 21:49:54,284 INFO [61f031a1] assSDS-123006278.pdf: read 15 pages
+2026-12-10 21:49:54,588 INFO [61f031a1] assSDS-128374293.pdf: ignored 524 characters hidden under white boxes
+2026-12-10 21:49:54,588 INFO [61f031a1] assSDS-128374293.pdf: read 13 pages
+2026-12-10 21:49:55,417 INFO [61f031a1] model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.72s input_tokens=2001 output_tokens=116
+2026-12-10 21:49:55,419 INFO [61f031a1] assSDS-120636860.pdf: needs_review=False in 3.43 s
+2026-12-10 21:49:55,629 INFO [61f031a1] model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.94s input_tokens=2520 output_tokens=128
+2026-12-10 21:49:55,631 INFO [61f031a1] assSDS-123006278.pdf: needs_review=False in 3.64 s
+2026-12-10 21:49:55,632 INFO [61f031a1] model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.94s input_tokens=2638 output_tokens=127
+2026-12-10 21:49:55,632 INFO [61f031a1] assSDS-128374293.pdf: needs_review=False in 3.65 s
+2026-12-10 21:49:55,634 INFO [61f031a1] wrote results.json and needs_review.json to output
+2026-12-10 21:49:55,634 INFO [61f031a1] summary: 3 files, 0 need review
