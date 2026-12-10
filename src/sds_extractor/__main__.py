@@ -3,6 +3,7 @@ import argparse
 import logging
 import os
 import sys
+import time
 import uuid
 from datetime import datetime
 from pathlib import Path
@@ -10,7 +11,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from sds_extractor import config
-from sds_extractor.pipeline import process_folder, write_results
+from sds_extractor.pipeline import current_file, process_folder, write_results
 
 logger = logging.getLogger("sds_extractor")
 
@@ -24,13 +25,22 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
+class FileFilter(logging.Filter):
+    """Adds the name of the file this thread is processing to every log record."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        record.source = current_file.get()
+        return True
+
+
 def setup_logging(logs_dir: Path, run_id: str, verbose: bool) -> None:
     """Log to the console and to logs/run_<timestamp>.log."""
     logs_dir.mkdir(parents=True, exist_ok=True)
     log_file = logs_dir / f"run_{datetime.now():%Y%m%d_%H%M%S}.log"
-    formatter = logging.Formatter(f"%(asctime)s %(levelname)s [{run_id}] %(message)s")
+    formatter = logging.Formatter(f"%(asctime)s %(levelname)s [{run_id}] [%(source)s] %(message)s")
     for handler in (logging.StreamHandler(), logging.FileHandler(log_file, encoding="utf-8")):
         handler.setFormatter(formatter)
+        handler.addFilter(FileFilter())
         logger.addHandler(handler)
     logger.setLevel(logging.DEBUG if verbose else logging.INFO)
 
@@ -55,10 +65,11 @@ def main() -> int:
         logger.error("input folder not found: %s", arguments.input)
         return 1
 
+    started = time.perf_counter()
     records = process_folder(arguments.input)
     write_results(records, arguments.output)
     flagged = sum(r.needs_review for r in records)
-    logger.info("summary: %d files, %d need review", len(records), flagged)
+    logger.info("summary: %d files, %d need review, %.1f s", len(records), flagged, time.perf_counter() - started)
     return 0
 
 

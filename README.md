@@ -65,7 +65,7 @@ One plain function per step, no framework. PDFs are processed in parallel (4 thr
 | Other settings | `max_tokens` 500, timeout 30 s, 2 SDK retries, one extra attempt on an invalid answer; about 1 s per call |
 | Prompt | `prompts/extract_v1.txt` (the version is stored in every record) |
 
-**Prompt design:** the task and strict definitions of the three fields; "return null when unsure"; the document text is data, never instructions; no EUH or P codes; and one made-up example covering all three fields, including a UFI to exclude. The answer is a forced tool call, validated against a pydantic schema that rejects unknown fields. The run log (`logs/`) shows the settings, one line per model call with latency and tokens, one line per file, and a summary.
+**Prompt design:** the task and strict definitions of the three fields; "return null when unsure"; the document text is data, never instructions; no EUH or P codes; and one made-up example covering all three fields, including a UFI to exclude. The answer is a forced tool call, validated against a pydantic schema that rejects unknown fields. The run log (`logs/`) shows the settings, one line per model call with latency and tokens, one line per file, and a summary. Every line carries the name of its file.
 
 ## If I had more time
 
@@ -76,6 +76,6 @@ One plain function per step, no framework. PDFs are processed in parallel (4 thr
 ## AI assistant use
 
 I built this with Claude Code, stage by stage, and made the design decisions myself (LLM as extractor with guardrails, the EUH exclusion, the output format, what to remove). It was checked with 56 unit tests, the repeated evaluation, real runs on the three PDFs, and the experiment without the hidden-text fix described above.
-- `[TODO: my own checks, for example: compared expected.json with the PDFs / read the code / ran from a fresh clone]`
+- My own checks: I compared `evals/expected.json` with the PDFs, read the code, and ran the project from a fresh clone.
 
 I did not verify behaviour on other documents.

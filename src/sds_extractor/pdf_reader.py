@@ -18,7 +18,7 @@ def read_pdf(pdf_path: Path) -> list[str]:
             hidden_count += len(hidden_chars)
             pages.append(remove_chars(page, hidden_chars).extract_text() or "")
     if hidden_count:
-        logger.info("%s: ignored %d characters hidden under white boxes", pdf_path.name, hidden_count)
+        logger.info("ignored %d characters hidden under white boxes", hidden_count)
     return pages
 
 

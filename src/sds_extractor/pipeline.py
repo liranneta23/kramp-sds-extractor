@@ -3,6 +3,7 @@ import json
 import logging
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextvars import ContextVar
 from pathlib import Path
 
 from sds_extractor import config, llm, safety, validate
@@ -11,6 +12,9 @@ from sds_extractor.schema import ExtractionRecord
 from sds_extractor.sections import find_header, find_section
 
 logger = logging.getLogger(__name__)
+
+# The file being processed in this thread. The log format shows it on every line, also for model calls.
+current_file: ContextVar[str] = ContextVar("current_file", default="run")
 
 
 def extract_and_check(
@@ -42,10 +46,10 @@ def process_file(pdf_path: Path) -> ExtractionRecord:
     header = find_header(pages[0]) if pages else ""
     section_1_1 = find_section(text, *config.SECTION_TRADE_NAME)
     section_2_2 = find_section(text, *config.SECTION_LABEL_ELEMENTS)
-    logger.info("%s: read %d pages", pdf_path.name, len(pages))
+    logger.info("read %d pages", len(pages))
     # Debug logs get the same redacted text the model gets.
-    logger.debug("%s: section 1.1:\n%s", pdf_path.name, safety.redact_pii(section_1_1 or "(not found)"))
-    logger.debug("%s: section 2.2:\n%s", pdf_path.name, safety.redact_pii(section_2_2 or "(not found)"))
+    logger.debug("section 1.1:\n%s", safety.redact_pii(section_1_1 or "(not found)"))
+    logger.debug("section 2.2:\n%s", safety.redact_pii(section_2_2 or "(not found)"))
 
     answer, problems = extract_and_check(text, header, section_1_1, section_2_2)
     if answer is None:
@@ -57,8 +61,8 @@ def process_file(pdf_path: Path) -> ExtractionRecord:
 
     needs_review = bool(problems)  # a missing section 2.2 is already one of the problems
     for problem in problems:
-        logger.warning("%s: %s", pdf_path.name, problem)
-    logger.info("%s: needs_review=%s in %.2f s", pdf_path.name, needs_review, time.perf_counter() - started)
+        logger.warning("%s", problem)
+    logger.info("needs_review=%s in %.2f s", needs_review, time.perf_counter() - started)
 
     return ExtractionRecord(
         source_file=pdf_path.name,
@@ -74,7 +78,7 @@ def process_file(pdf_path: Path) -> ExtractionRecord:
 
 
 def failed_record(pdf_path: Path, reason: str) -> ExtractionRecord:
-    logger.error("%s: failed: %s", pdf_path.name, reason)
+    logger.error("failed: %s", reason)
     return ExtractionRecord(
         source_file=pdf_path.name,
         needs_review=True,
@@ -85,10 +89,11 @@ def failed_record(pdf_path: Path, reason: str) -> ExtractionRecord:
 
 def process_safely(pdf_path: Path) -> ExtractionRecord:
     """process_file, but a file that raises becomes a flagged record, so it cannot stop the batch."""
+    current_file.set(pdf_path.name)
     try:
         return process_file(pdf_path)
     except Exception as error:  # noqa: BLE001 - a bad PDF must not stop the batch
-        logger.exception("%s: unexpected error", pdf_path.name)
+        logger.exception("unexpected error")
         return failed_record(pdf_path, f"could not process file: {type(error).__name__}: {error}")
 
 
