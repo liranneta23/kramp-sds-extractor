@@ -1,0 +1,14 @@
+2026-12-10 22:50:18,405 INFO [928650fe] [run] model=claude-haiku-5-5 prompt=extract_v1 max_tokens=500 timeout=30s attempts=2 (temperature and seed not set)
+2026-12-10 22:50:24,646 INFO [928650fe] [assSDS-120636860.pdf] ignored 411 characters hidden under white boxes
+2026-12-10 22:50:24,649 INFO [928650fe] [assSDS-120636860.pdf] read 10 pages
+2026-12-10 22:50:25,565 INFO [928650fe] [assSDS-123006278.pdf] read 15 pages
+2026-12-10 22:50:25,747 INFO [928650fe] [assSDS-128374293.pdf] ignored 524 characters hidden under white boxes
+2026-12-10 22:50:25,749 INFO [928650fe] [assSDS-128374293.pdf] read 13 pages
+2026-12-10 22:50:26,783 INFO [928650fe] [assSDS-128374293.pdf] model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.82s input_tokens=2638 output_tokens=127
+2026-12-10 22:50:26,785 INFO [928650fe] [assSDS-120636860.pdf] model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.83s input_tokens=2001 output_tokens=116
+2026-12-10 22:50:26,790 INFO [928650fe] [assSDS-128374293.pdf] needs_review=False in 8.38 s
+2026-12-10 22:50:26,791 INFO [928650fe] [assSDS-120636860.pdf] needs_review=False in 8.38 s
+2026-12-10 22:50:26,798 INFO [928650fe] [assSDS-123006278.pdf] model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.84s input_tokens=2520 output_tokens=128
+2026-12-10 22:50:26,799 INFO [928650fe] [assSDS-123006278.pdf] needs_review=False in 8.39 s
+2026-12-10 22:50:26,802 INFO [928650fe] [run] wrote results.json and needs_review.json to output
+2026-12-10 22:50:26,803 INFO [928650fe] [run] summary: 3 files, 0 need review, 8.4 s
