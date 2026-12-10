@@ -52,7 +52,7 @@ def test_oversized_input_is_not_sent_to_the_model(monkeypatch):
 
 
 def make_record(name: str, needs_review: bool) -> ExtractionRecord:
-    return ExtractionRecord(source_file=name, needs_review=needs_review, pipeline_version="test")
+    return ExtractionRecord(source_file=name, needs_review=needs_review)
 
 
 def test_files_are_written_and_only_flagged_records_go_to_needs_review(tmp_path):
@@ -76,7 +76,7 @@ def test_folder_keeps_file_order_and_one_broken_file_does_not_stop_the_rest(tmp_
     def fake_process_file(path):
         if path.name == "b.pdf":
             raise ValueError("broken")
-        return ExtractionRecord(source_file=path.name, needs_review=False, pipeline_version="test")
+        return ExtractionRecord(source_file=path.name, needs_review=False)
 
     monkeypatch.setattr(pipeline, "process_file", fake_process_file)
     records = pipeline.process_folder(tmp_path)

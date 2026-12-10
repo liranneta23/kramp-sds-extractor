@@ -5,12 +5,8 @@
     "revision_date": "15/07/2026",
     "hazard_codes": [],
     "needs_review": false,
-    "warnings": [
-      "section 2.2 found and contains no H codes"
-    ],
-    "model": "claude-haiku-5-5",
-    "prompt_version": "extract_v1",
-    "pipeline_version": "0.7.0"
+    "warnings": [],
+    "prompt_version": "extract_v1"
   },
   {
     "source_file": "assSDS-123006278.pdf",
@@ -25,9 +21,7 @@
     ],
     "needs_review": false,
     "warnings": [],
-    "model": "claude-haiku-5-5",
-    "prompt_version": "extract_v1",
-    "pipeline_version": "0.7.0"
+    "prompt_version": "extract_v1"
   },
   {
     "source_file": "assSDS-128374293.pdf",
@@ -40,8 +34,6 @@
     ],
     "needs_review": false,
     "warnings": [],
-    "model": "claude-haiku-5-5",
-    "prompt_version": "extract_v1",
-    "pipeline_version": "0.7.0"
+    "prompt_version": "extract_v1"
   }
 ]

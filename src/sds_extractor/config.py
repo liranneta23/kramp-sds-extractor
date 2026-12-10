@@ -1,7 +1,10 @@
 """Settings in one place."""
 from pathlib import Path
 
-PIPELINE_VERSION = "0.7.0"
+# Folders, relative to where the pipeline is started.
+INPUT_DIR = Path("data/input")
+OUTPUT_DIR = Path("output")
+LOGS_DIR = Path("logs")
 
 # Section numbers we isolate: start heading -> heading that ends it.
 SECTION_TRADE_NAME = ("1.1", "1.2")

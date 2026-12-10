@@ -13,6 +13,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from sds_extractor import config
 from sds_extractor.llm import build_user_message
 from sds_extractor.pipeline import extract_and_check, process_folder
 from sds_extractor.safety import contains_pii
@@ -80,13 +81,12 @@ def evaluate_cases(repeats: int, lines: list[str]) -> bool:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Evaluate the pipeline.")
-    parser.add_argument("--input", type=Path, default=Path("data/input"))
     parser.add_argument("--repeats", type=int, default=3, help="runs per document, because the model varies")
     arguments = parser.parse_args()
     load_dotenv()
 
     lines: list[str] = []
-    pdfs_ok = evaluate_pdfs(arguments.input, arguments.repeats, lines)
+    pdfs_ok = evaluate_pdfs(config.INPUT_DIR, arguments.repeats, lines)
     cases_ok = evaluate_cases(arguments.repeats, lines)
     lines.append(f"SUCCESS CRITERIA MET: {pdfs_ok and cases_ok}")
 

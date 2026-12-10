@@ -61,14 +61,11 @@ def test_header_is_the_text_before_rubriek_1():
 
 
 def test_rubriek_10_is_not_the_end_of_the_header():
-    page = "Herzien op: 14.01.2026\nRUBRIEK 10: Stabiliteit"
-    assert "RUBRIEK 10" in find_header(page)
+    page = "Herzien op: 14.01.2026\nRUBRIEK 10: Stabiliteit\nRUBRIEK 1: Identificatie"
+    header = find_header(page)
+    assert "RUBRIEK 10" in header and "Identificatie" not in header
 
 
-def test_header_falls_back_to_the_first_lines_without_a_marker():
-    page = "\n".join(f"line {number}" for number in range(40))
-    assert find_header(page).splitlines() == [f"line {number}" for number in range(15)]
-
-
-def test_header_of_an_empty_page_is_empty():
+def test_header_is_empty_without_a_marker():
+    assert find_header("Herzien op: 14.01.2026\nGeen kopje") == ""
     assert find_header("") == ""

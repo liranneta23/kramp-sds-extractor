@@ -1,0 +1,13 @@
+2026-12-10 23:01:46,365 INFO assSDS-120636860.pdf: ignored 411 characters hidden under white boxes
+2026-12-10 23:01:46,390 INFO assSDS-120636860.pdf: read 10 pages
+2026-12-10 23:01:47,184 INFO assSDS-123006278.pdf: read 15 pages
+2026-12-10 23:01:47,396 INFO assSDS-128374293.pdf: ignored 524 characters hidden under white boxes
+2026-12-10 23:01:47,397 INFO assSDS-128374293.pdf: read 13 pages
+2026-12-10 23:01:48,282 INFO model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.78s input_tokens=2001 output_tokens=116
+2026-12-10 23:01:48,288 INFO assSDS-120636860.pdf: needs_review=False in 3.42 s
+2026-12-10 23:01:48,291 INFO model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.79s input_tokens=2520 output_tokens=128
+2026-12-10 23:01:48,294 INFO assSDS-123006278.pdf: needs_review=False in 3.43 s
+2026-12-10 23:01:48,316 INFO model call: model=claude-haiku-5-5 prompt=extract_v1 attempt=1 latency=0.82s input_tokens=2638 output_tokens=127
+2026-12-10 23:01:48,317 INFO assSDS-128374293.pdf: needs_review=False in 3.45 s
+2026-12-10 23:01:48,320 INFO wrote results.json and needs_review.json to output
+2026-12-10 23:01:48,320 INFO summary: 3 files, 0 need review, 3.5 s

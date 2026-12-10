@@ -9,6 +9,4 @@ class ExtractionRecord(BaseModel):
     hazard_codes: list[str] = Field(default_factory=list)
     needs_review: bool = True  # True when a person must check this record; the reasons are in warnings
     warnings: list[str] = Field(default_factory=list)
-    model: str = ""  # the model that produced the values
-    prompt_version: str = ""  # the prompt file it was given
-    pipeline_version: str
+    prompt_version: str = ""  # the prompt file the model was given
